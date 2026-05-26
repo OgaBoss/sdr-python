@@ -14,4 +14,4 @@ SEND_EMAILS = os.getenv("SEND_EMAILS", "false").lower() == "true"
 
 ENRICH_MODEL = "gpt-4o-mini"
 SCORE_MODEL = "gpt-4o-mini"
-WRITER_MODEL = "gpt-4o"
+WRITER_MODEL = "gpt-4o-mini"
