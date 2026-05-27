@@ -35,6 +35,18 @@ async def main() -> None:
 
     result = await Runner.run(enricher, input=render_lead(lead))
 
+    # Show what the agent actually did: every tool call and its arguments.
+    print("--- Tool calls ---")
+    tool_calls = 0
+    for item in result.new_items:
+        if item.type == "tool_call_item":
+            tool_calls += 1
+            raw = item.raw_item
+            name = getattr(raw, "name", "?")
+            args = getattr(raw, "arguments", "")
+            print(f"  [{tool_calls}] {name}({args})")
+    print(f"Total tool calls: {tool_calls}\n")
+
     enrichment = result.final_output
     print("--- Enrichment ---")
     print(enrichment.model_dump_json(indent=2))

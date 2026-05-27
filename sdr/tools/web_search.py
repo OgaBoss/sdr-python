@@ -35,6 +35,8 @@ def web_search(query: str) -> list[SearchHit]:
         max_results=DEFAULT_MAX_RESULTS,
     )
 
+    print(f"web_search('{query}')")
+
     hits: list[SearchHit] = []
     for r in response.get("results", []):
         content = r.get("content") or ""
